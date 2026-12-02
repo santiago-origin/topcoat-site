@@ -38,7 +38,7 @@
   /* Hero */
   .hero { padding-top: 32px; text-align: center; }
   .kicker { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
-  h1 { max-width: 1000px; margin: 0 auto; font-size: 46px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+  h1, .big-title { max-width: 1000px; margin: 0 auto; font-size: 46px; font-weight: 800; line-height: 1.25; color: var(--ink); }
   h1 u { text-decoration-thickness: 4px; text-underline-offset: 7px; }
 
   /* Video del VSL */
@@ -127,6 +127,8 @@
   .ok { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 16px; font-weight: 700; color: var(--green); }
   .ok svg { width: 22px; height: 22px; }
 
+  .case-frame.faq-video { max-width: 820px; margin: 28px auto 0; }
+  .cases-title { margin-top: 72px; }
   .cases { max-width: 820px; margin: 0 auto; }
   .case { margin-top: 48px; }
   .case-company { font-size: 18px; font-weight: 700; color: var(--accent); }
@@ -157,7 +159,7 @@
     .top img { height: 24px; }
     .hero { padding-top: 24px; }
     .kicker { font-size: 16px; }
-    h1 { font-size: 30px; }
+    h1, .big-title { font-size: 30px; }
     h1 u { text-decoration-thickness: 3px; text-underline-offset: 5px; }
     .video-box { margin-top: 24px; border-radius: 10px; }
     .gate-play { width: 66px; height: 66px; }
@@ -341,10 +343,19 @@
 <section id="result">
   <p class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Aplicación recibida</p>
 
+  <!-- Video de preguntas frecuentes: es lo primero que ven al terminar la
+       encuesta, agenden o no. Para cambiarlo, cambia el ID de YouTube en
+       data-video y en la miniatura. -->
+  <h2 class="big-title">Ve Este Video Para Entender Cómo Funciona:</h2>
+  <div class="faq-video case-frame">
+    <img src="https://i.ytimg.com/vi/Ei0LTiQjNbQ/maxresdefault.jpg" alt="" loading="lazy">
+    <button type="button" class="case-play" data-video="Ei0LTiQjNbQ" aria-label="Reproducir el video de cómo funciona"><span></span></button>
+  </div>
+
   <!-- Mismos casos de éxito que /testimonials. Si agregas uno allá, copia aquí
        un <article class="case"> y cambia el ID de YouTube (en data-video y en
        la miniatura), la compañía y el resultado. -->
-  <h2 class="title"><span>Atención:</span> Mira Estos Videos Antes de Continuar</h2>
+  <h2 class="title cases-title"><span>Atención:</span> Mira Estos Videos Antes de Continuar</h2>
   <p class="sub">Son otras personas que ya han trabajado con nosotros, y ellos mismos te cuentan cómo les ha ido.</p>
 
   <div class="cases" id="cases-grid">
@@ -540,14 +551,16 @@
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  /* Casos de éxito: YouTube carga al dar clic y solo suena un video a la vez.
-     El iframe queda encima de la miniatura; al quitarlo, la miniatura vuelve. */
-  var casesGrid = document.getElementById('cases-grid');
-  casesGrid.addEventListener('click', function (e) {
+  /* Videos después de la encuesta (cómo funciona + casos de éxito): YouTube
+     carga al dar clic y solo suena un video a la vez. El iframe queda encima
+     de la miniatura; al quitarlo, la miniatura vuelve. Se busca solo dentro
+     de .case-frame para no tocar el iframe del calendario. */
+  var resultEl = document.getElementById('result');
+  resultEl.addEventListener('click', function (e) {
     var play = e.target.closest('.case-play');
     if (!play) return;
 
-    var playing = casesGrid.querySelector('iframe');
+    var playing = resultEl.querySelector('.case-frame iframe');
     if (playing) playing.remove();
 
     var frame = document.createElement('iframe');
