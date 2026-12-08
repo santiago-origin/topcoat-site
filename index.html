@@ -144,6 +144,20 @@
   .testimonial-author { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: var(--graphite); }
   .testimonial-role { font-size: 13px; color: var(--text-light); margin-top: 2px; }
 
+  /* Video testimonials */
+  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; text-align: left; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; background: var(--warm-black); border: 2px solid var(--terra); overflow: hidden; }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; }
+  .video-result { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: var(--graphite); line-height: 1.25; margin-top: 20px; }
+  .video-person { font-size: 14px; color: var(--text-light); margin-top: 6px; }
+
+  /* WhatsApp screenshots */
+  .shots-section { background: var(--sand-light); }
+  .shots { columns: 3; column-gap: 24px; margin-top: 56px; text-align: left; }
+  .shot { break-inside: avoid; margin: 0 0 24px; background: var(--white); border: 2px solid var(--border); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { padding: 14px 16px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--graphite); text-transform: uppercase; letter-spacing: 1px; }
+
   /* CTA */
   .cta { background: var(--graphite); text-align: center; padding: 96px 24px; }
   .cta h2 { font-family: 'Montserrat', sans-serif; font-size: 40px; font-weight: 900; color: var(--white); margin-bottom: 16px; letter-spacing: -0.5px; }
@@ -164,7 +178,8 @@
     .hero h1 { font-size: 32px; }
     .hero-stats { flex: auto; width: 100%; }
     .problem-header { flex-direction: column; gap: 24px; }
-    .problem-grid, .steps-grid, .service-grid, .testimonial-grid { grid-template-columns: 1fr; }
+    .problem-grid, .steps-grid, .service-grid, .testimonial-grid, .video-grid { grid-template-columns: 1fr; }
+    .shots { columns: 2; }
     .problem-card, .result-card, .testimonial { border-right: 2px solid var(--border); border-bottom: none; }
     .problem-card:last-child, .result-card:last-child, .testimonial:last-child { border-bottom: 2px solid var(--border); }
     .comparison-grid { grid-template-columns: 1fr; }
@@ -176,6 +191,9 @@
     .footer-inner { flex-direction: column; text-align: center; gap: 16px; }
     .footer-right { text-align: center; }
     .cta h2 { font-size: 28px; }
+  }
+  @media (max-width: 600px) {
+    .shots { columns: 1; max-width: 380px; margin-left: auto; margin-right: auto; }
   }
 </style>
 <script src="/pixel.js"></script>
@@ -425,6 +443,69 @@
         <div class="testimonial-author">Miguel S.</div>
         <div class="testimonial-role">Fresh Start Painters — Miami, FL</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video testimonials: same videos as /testimonials. If you add one there,
+     copy a .video-card here and change the YouTube ID, result and name. -->
+<section id="video-testimonials">
+  <div class="container text-center">
+    <div class="divider divider-center"></div>
+    <div class="section-label">Video Testimonials</div>
+    <h2 class="section-title">Hear It From Them</h2>
+    <p class="section-sub">Painting contractors who work with us, telling their story in their own words (in Spanish).</p>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/cpADFdyvMu4?rel=0" title="Testimonial from Juan — Urquidi Painting" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="video-result">$7,300 in 9 Days, $17,675 in the Month</div>
+        <div class="video-person">Juan — Urquidi Painting, Louisville, KY</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/6fdJVAWs01Y?rel=0" title="Testimonial from Antonio — Morenos Painting" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="video-result">$15,000 in 10 Days, $37,000 in the Month</div>
+        <div class="video-person">Antonio — Morenos Painting, San Diego, CA</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/wzQ6nKbw1co?rel=0" title="Testimonial from Luis — Covenant Painting" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="video-result">$16,000 in 15 Days</div>
+        <div class="video-person">Luis — Covenant Painting, Spartanburg, SC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WhatsApp screenshots: same ones as /testimonials (#mensajes). Images
+     live in img/testimonios/. -->
+<section class="shots-section" id="mensajes">
+  <div class="container text-center">
+    <div class="divider divider-center"></div>
+    <div class="section-label">Real Messages</div>
+    <h2 class="section-title">Straight From Our Clients' WhatsApp</h2>
+    <p class="section-sub">Unedited screenshots of what our clients send us (in Spanish).</p>
+    <div class="shots">
+      <figure class="shot">
+        <img src="/img/testimonios/antonio-moreno.jpg" width="800" height="1483" alt="WhatsApp message from Antonio Moreno listing his job amounts" loading="lazy">
+        <figcaption>Antonio Moreno</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/img/testimonios/dina-reyes.jpg" width="800" height="540" alt="WhatsApp message from Dina Reyes: deal closed for $7,200" loading="lazy">
+        <figcaption>Dina Reyes</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/img/testimonios/victor-chavez.jpg" width="800" height="649" alt="WhatsApp message from Victor Chavez with the week's jobs around Dallas" loading="lazy">
+        <figcaption>Victor Chavez — Dallas, TX</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/img/testimonios/jorge-ramirez.jpg" width="800" height="1486" alt="WhatsApp message from Jorge Ramirez: jobs of $7,000, $2,200 and $5,500" loading="lazy">
+        <figcaption>Jorge Ramirez</figcaption>
+      </figure>
     </div>
   </div>
 </section>

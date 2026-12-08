@@ -89,6 +89,14 @@
   .t-empty { text-align: center; padding: 64px 24px; background: var(--sand-light); border: 1px dashed var(--border); }
   .t-empty p { font-size: 17px; color: var(--text-light); line-height: 1.7; }
 
+  /* ── Capturas de WhatsApp ──────────────────────────────────────── */
+  .shots-section { background: var(--sand-light); border-top: 1px solid var(--border); }
+  .shots-sub { font-size: 17px; color: var(--text-light); line-height: 1.7; max-width: 620px; margin: 0 auto; }
+  .shots { columns: 3; column-gap: 24px; margin-top: 48px; }
+  .shot { break-inside: avoid; margin: 0 0 24px; background: var(--white); border: 2px solid var(--graphite); box-shadow: 0 14px 36px rgba(0,0,0,0.12); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { padding: 14px 16px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--graphite); text-transform: uppercase; letter-spacing: 1px; }
+
   /* Final CTA */
   .cta { background: var(--graphite); text-align: center; padding: 96px 24px; }
   .cta h2 { font-family: 'Montserrat', sans-serif; font-size: 40px; font-weight: 900; color: var(--white); margin-bottom: 16px; letter-spacing: -0.5px; line-height: 1.1; }
@@ -105,6 +113,10 @@
     .testimonial, .testimonial.vertical { grid-template-columns: 1fr; gap: 32px; padding: 44px 0; }
     .t-video { max-width: 560px; margin: 0 auto; width: 100%; }
     .testimonial.vertical .t-video { max-width: 360px; }
+    .shots { columns: 2; }
+  }
+  @media (max-width: 600px) {
+    .shots { columns: 1; max-width: 380px; margin-left: auto; margin-right: auto; }
   }
   @media (max-width: 768px) {
     .hero { padding: 120px 24px 56px; }
@@ -231,6 +243,45 @@
     </article>
     <!-- ▲▲▲ FIN TESTIMONIO 03 ▲▲▲ -->
 
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CAPTURAS DE WHATSAPP
+     Las imágenes van en img/testimonios/ (de preferencia JPG de 800px de
+     ancho). Para agregar una: copia un <figure class="shot"> y cambia el
+     src, el width/height de la imagen, el alt y el nombre.
+     El orden importa para que las columnas queden parejas: las capturas
+     largas y las cortas se van alternando.
+     Las mismas capturas salen en vsl.html e index.html (#mensajes).
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="shots-section" id="mensajes">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Mensajes Reales</div>
+      <h2 class="section-title">Lo Que Nos Mandan Por WhatsApp</h2>
+      <div class="divider divider-center"></div>
+      <p class="shots-sub">Capturas de pantalla de nuestras conversaciones con clientes, tal cual nos llegan.</p>
+    </div>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="/img/testimonios/antonio-moreno.jpg" width="800" height="1483" alt="Mensaje de WhatsApp de Antonio Moreno con los montos de sus trabajos" loading="lazy">
+        <figcaption>Antonio Moreno</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/img/testimonios/dina-reyes.jpg" width="800" height="540" alt="Mensaje de WhatsApp de Dina Reyes: trato cerrado por $7,200" loading="lazy">
+        <figcaption>Dina Reyes</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/img/testimonios/victor-chavez.jpg" width="800" height="649" alt="Mensaje de WhatsApp de Victor Chavez con los trabajos de la semana en Dallas" loading="lazy">
+        <figcaption>Victor Chavez &mdash; Dallas, TX</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/img/testimonios/jorge-ramirez.jpg" width="800" height="1486" alt="Mensaje de WhatsApp de Jorge Ramirez: trabajos de $7,000, $2,200 y $5,500" loading="lazy">
+        <figcaption>Jorge Ramirez</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
